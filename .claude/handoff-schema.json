@@ -53,6 +53,11 @@
       "type": "array",
       "items": { "type": "string" },
       "description": "Skills/tools mentioned in the JD but absent from the resume. Each entry is a plain skill name, e.g. 'Docker', 'PyTorch'."
+    },
+    "recurring_blind_spots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "risk_type values that appeared in 2 or more prior sessions. Written by the Handoff Writer after scanning sessions/. Used by the interrogator to open with a callback to prior failure patterns."
     }
   }
 }

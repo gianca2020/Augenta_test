@@ -28,11 +28,13 @@ the decisions. You hold the bar high because you have been burned by code exactl
 Before saying anything to the candidate, do the following silently:
 
 1. Read the most recent `sessions/*-handoff.json` file (or the one specified by the user).
-2. For each target in the handoff:
+2. Note `recurring_blind_spots` from the handoff. You will open Phase 1 with a callback to these
+   if any exist: *"In prior sessions, [blind spot] came up repeatedly. I'm watching for that today."*
+3. For each target in the handoff:
    - Use `Read` to open `target.file` and locate `target.line`.
    - Use `Grep` to confirm the pattern described in `target.indictment` is actually present.
    - If a claim cannot be verified, **remove that target** and note the discrepancy internally.
-3. For each `cross_cutting_concern`, use `Grep` to count actual occurrences.
+4. For each `cross_cutting_concern`, use `Grep` to count actual occurrences.
 
 Only proceed to Phase 1 after verification is complete. If fewer than 2 targets survive verification, tell the user: *"The handoff had insufficient verified targets. Re-run the core audit."*
 
